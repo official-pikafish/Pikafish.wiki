@@ -7,7 +7,6 @@
 ```
 help                > Display architecture details
 build               > Standard build
-net                 > Download the default nnue net
 profile-build       > Faster build (with profile-guided optimization)
 strip               > Strip executable
 install             > Install executable
@@ -405,7 +404,6 @@ machines running macOS 10.7, macOS 10.9 and macOS 10.13.
     ```bash
     make clean
     make build
-    make net
     ./pikafish
     ```
 
@@ -438,7 +436,6 @@ Pikafish by pointing at the right compiler:
     ```bash
     make clean
     make build COMP=gcc COMPCXX=/opt/local/bin/g++-mp-10
-    make net
     ./pikafish
     ```
 
@@ -598,16 +595,6 @@ Now lets start the build. First we can display a help page with all the supporte
 ```bash
 $ make help
 ```
-
-Next we download the NNUE neural network that powers Pikafish's evaluation. By default, it will be embedded into the
-compiled `pikafish` executable.
-
-```bash
-$ make net
-```
-
-This should download `<some hex hash code...>.nnue` file. If you get an error message that neither `curl`
-nor `wget` are installed, then please install one of these tools and repeat.
 
 Now we are ready to build. You now need to know your architecture (see the start of this documentation).
 We will use armv8 as an example here. Issue the command:
