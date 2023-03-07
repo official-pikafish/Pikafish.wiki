@@ -174,8 +174,6 @@ pacman -S --noconfirm --needed unzip make mingw-w64-x86_64-gcc
 wget -O master.zip https://github.com/official-pikafish/Pikafish/archive/master.zip
 unzip -o master.zip
 cd Pikafish-master/src
-file_nnue=$(grep 'define.*EvalFileDefaultName' evaluate.h | grep -Ewo 'nn-[a-z0-9]{12}.nnue')
-ls *.nnue | grep -v ${file_nnue} | xargs -d '\n' -r rm --
 
 # find the CPU architecture
 gcc_enabled=$(g++ -Q -march=native --help=target | grep "\[enabled\]")
@@ -221,8 +219,6 @@ pacman -S --noconfirm --needed unzip make mingw-w64-i686-gcc
 wget -O master.zip https://github.com/official-pikafish/Pikafish/archive/master.zip
 unzip -o master.zip
 cd Pikafish-master/src
-file_nnue=$(grep 'define.*EvalFileDefaultName' evaluate.h | grep -Ewo 'nn-[a-z0-9]{12}.nnue')
-ls *.nnue | grep -v ${file_nnue} | xargs -d '\n' -r rm --
 
 # find the CPU architecture
 gcc_enabled=$(g++ -Q -march=native --help=target | grep "\[enabled\]")
@@ -267,8 +263,6 @@ pacman -S --noconfirm --needed unzip make mingw-w64-clang-x86_64-clang
 wget -O master.zip https://github.com/official-pikafish/Pikafish/archive/master.zip
 unzip -o master.zip
 cd Pikafish-master/src
-file_nnue=$(grep 'define.*EvalFileDefaultName' evaluate.h | grep -Ewo 'nn-[a-z0-9]{12}.nnue')
-ls *.nnue | grep -v ${file_nnue} | xargs -d '\n' -r rm --
 
 # write here your CPU architecture
 arch_cpu="x86-64-modern"
