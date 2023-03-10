@@ -5,51 +5,52 @@
 ## Targets
 
 ```
-help                > Display architecture details
-build               > Standard build
-profile-build       > Faster build (with profile-guided optimization)
-strip               > Strip executable
-install             > Install executable
-clean               > Clean up
+help                    > Display architecture details
+profile-build           > standard build with profile-guided optimization
+build                   > skip profile-guided optimization
+strip                   > Strip executable
+install                 > Install executable
+clean                   > Clean up
 ```
 
 ## Archs
 
 ```
-x86-64-vnni512      > x86 64-bit with vnni support 512bit wide
-x86-64-vnni256      > x86 64-bit with vnni support 256bit wide
-x86-64-avx512       > x86 64-bit with avx512 support
-x86-64-avxvnni      > x86 64-bit with avxvnni support
-x86-64-bmi2         > x86 64-bit with bmi2 support
-x86-64-avx2         > x86 64-bit with avx2 support
-x86-64-sse41-popcnt > x86 64-bit with sse41 and popcnt support
-x86-64-modern       > common modern CPU, currently x86-64-sse41-popcnt
-x86-64-ssse3        > x86 64-bit with ssse3 support
-x86-64-sse3-popcnt  > x86 64-bit with sse3 and popcnt support
-x86-64              > x86 64-bit generic (with sse2 support)
-x86-32-sse41-popcnt > x86 32-bit with sse41 and popcnt support
-x86-32-sse2         > x86 32-bit with sse2 support
-x86-32              > x86 32-bit generic (with mmx and sse support)
-ppc-64              > PPC 64-bit
-ppc-32              > PPC 32-bit
-armv7               > ARMv7 32-bit
-armv7-neon          > ARMv7 32-bit with popcnt and neon
-armv8               > ARMv8 64-bit with popcnt and neon
-e2k                 > Elbrus 2000
-apple-silicon       > Apple silicon ARM64
-general-64          > unspecified 64-bit
-general-32          > unspecified 32-bit
-riscv64             > RISC-V 64-bit
+x86-64-vnni512          > x86 64-bit with vnni 512bit support
+x86-64-vnni256          > x86 64-bit with vnni 512bit support, limit operands to 256bit wide
+x86-64-avx512           > x86 64-bit with avx512 support
+x86-64-avxvnni          > x86 64-bit with vnni 256bit support
+x86-64-bmi2             > x86 64-bit with bmi2 support
+x86-64-avx2             > x86 64-bit with avx2 support
+x86-64-sse41-popcnt     > x86 64-bit with sse41 and popcnt support
+x86-64-modern           > common modern CPU, currently x86-64-sse41-popcnt
+x86-64-ssse3            > x86 64-bit with ssse3 support
+x86-64-sse3-popcnt      > x86 64-bit with sse3 and popcnt support
+x86-64                  > x86 64-bit generic (with sse2 support)
+x86-32-sse41-popcnt     > x86 32-bit with sse41 and popcnt support
+x86-32-sse2             > x86 32-bit with sse2 support
+x86-32                  > x86 32-bit generic (with mmx and sse support)
+ppc-64                  > PPC 64-bit
+ppc-32                  > PPC 32-bit
+armv7                   > ARMv7 32-bit
+armv7-neon              > ARMv7 32-bit with popcnt and neon
+armv8                   > ARMv8 64-bit with popcnt and neon
+armv8-dotprod           > ARMv8 64-bit with popcnt, neon and dot product support
+e2k                     > Elbrus 2000
+apple-silicon           > Apple silicon ARM64
+general-64              > unspecified 64-bit
+general-32              > unspecified 32-bit
+riscv64                 > RISC-V 64-bit
 ```
 
 ## Compilers
 
 ```
-gcc                 > Gnu compiler (default)
-mingw               > Gnu compiler with MinGW under Windows
-clang               > LLVM Clang compiler
-icc                 > Intel compiler
-ndk                 > Google NDK to cross-compile for Android
+gcc                     > Gnu compiler (default)
+mingw                   > Gnu compiler with MinGW under Windows
+clang                   > LLVM Clang compiler
+icc                     > Intel compiler
+ndk                     > Google NDK to cross-compile for Android
 ```
 
 ## Simple examples
