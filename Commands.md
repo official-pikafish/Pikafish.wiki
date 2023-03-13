@@ -145,6 +145,23 @@ If the GUI hasn't sent a `ucinewgame` before the first `position` command, the e
 So the engine will not rely on this command even though all new GUIs should support it.  
 As the engine's reaction to `ucinewgame` can take some time the GUI should always send `isready` after `ucinewgame` to wait for the engine to finish its operation. The engine will respond with `readyok`.
 
+<details>
+  <summary>Example</summary>
+
+  ```
+  > ucinewgame
+  > isready
+  readyok
+  > position startpos
+  > go infinite
+  ...
+  > ucinewgame
+  > isready
+  readyok
+  > position fen rnbakabr1/9/1c4nc1/p1p1p2Rp/6p2/9/P1P1P1P1P/1C2C1N2/9/RNBAKAB2 b - - 7 4
+  ```
+</details>
+
 ## `isready`
 
 This is used to synchronize the engine with the GUI.  
