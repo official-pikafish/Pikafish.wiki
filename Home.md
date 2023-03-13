@@ -1,6 +1,6 @@
-[Pikafish](https://pikafish.org/) is a free, powerful and open-source UCI xiangqi engine derived from Stockfish.  
-Pikafish is not a complete chess program and requires a UCI-compatible graphical user interface (GUI) (e.g. VinXiangqi or SharkChess) in order to be used comfortably.  
-Read the documentation for your GUI of choice for information about how to use Pikafish with it.
+[Pikafish](https://pikafish.org/) is a **free, open source, and strong UCI xiangqi engine** derived from Stockfish that analyzes xiangqi positions and computes the optimal moves. 
+
+Pikafish **does not include a graphical user interface** (GUI) that is required to display a chessboard and to make it easy to input moves. These GUIs are developed independently from Pikafish and are available online. **Read the documentation for your GUI** of choice for information about how to use Pikafish with it.
 
 * [Download and install](Download-and-usage#download-pikafish) using the official builds
 
