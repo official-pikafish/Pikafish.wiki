@@ -447,7 +447,7 @@ The engine will continue searching but switch from pondering to normal search.
 
 Performs a standard benchmark using various options. The signature of a version (standard node count) is obtained using all defaults.
 
-Usage: `bench [ttSize] [threads] [limit] [fenFile] [limitType] [evalType]`
+Usage: `bench [ttSize] [threads] [limit] [fenFile] [limitType]`
 
 _Note: All parameters are optional._
 
@@ -458,7 +458,6 @@ _Note: All parameters are optional._
 | `limit`     | number |    `13`   |                                                  | The limit of `limitType`         |
 | `fenFile`   | string | `default` | `default`, `current` or `[file path]`            | The positions used for the bench |
 | `limitType` | string |  `depth`  | `depth`, `perft`, `nodes`, `movetime` or `eval`. | The type of limit                |
-| `evalType`  | string |  `mixed`  | `mixed`, `classical` or `nnue`                   | The evaluation used              |
 
 ## `d`
 
