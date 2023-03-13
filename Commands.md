@@ -426,7 +426,7 @@ The engine will continue searching but switch from pondering to normal search.
   info depth 23 seldepth 27 multipv 1 score cp -23 nodes 1632161 nps 988589 hashfull 624 tbhits 0 time 1651 pv i9h9 i0h0 b9c7 c3c4 g6g5 h0h6 g7f5 b0c2 g9e7 h6h4 b7b3 e3e4 f5g3 a3a4 b3c3 e4e5 e6e5 a0a3 c3c0 d0e1
   bestmove i9h9 ponder i0h0
   ```
-  Stockfish plays `2. ... i9h9` and expects `3. i0h0`
+  Pikafish plays `2. ... i9h9` and expects `3. i0h0`
   ```
   > position startpos moves h2e2 h9g7 h0g2 i9h9 i0h0
   > go ponder movetime 1000
