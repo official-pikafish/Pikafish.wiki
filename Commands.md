@@ -462,9 +462,19 @@ The engine will continue searching but switch from pondering to normal search.
 
 ## `bench`
 
-Performs a standard benchmark using various options. The signature of a version (standard node count) is obtained using all defaults.
+This runs a standard search benchmark on a pre-selected assortment of positions. It prints the total combined nodes searched, as well as time taken. This command serves two primary purposes:
+
+* it can be used as a basic nodes-per-second speed benchmark
+
+* the total number of nodes searched can be used as a "signature" or "fingerprint" of the exact search algorithm version in the binary
+
+The main utility of the nodecount signature is to ensure that, when testing possible new patches on Fishtest, the author and workers are working on the exact same code. It also can be used to verify which version or release you have locally. Each functional commit in the Pikafish commit history includes a standardized nodecount signature. (For example, the nodecount signature of [Pikafish 2023-03-05](https://github.com/official-stockfish/Stockfish/commit/876afdd3b610eebc402b478327d0838a4495b3a2) is 1146720.)
+
+There are several parameters which can be used to tweak exactly what sort of benchmark is run:
 
 Usage: `bench [ttSize] [threads] [limit] [fenFile] [limitType]`
+
+The standardized nodecount signature of a version is obtained using all default parameters.
 
 _Note: All parameters are optional._
 
@@ -475,6 +485,24 @@ _Note: All parameters are optional._
 | `limit`     | number |    `13`   |                                                  | The limit of `limitType`         |
 | `fenFile`   | string | `default` | `default`, `current` or `[file path]`            | The positions used for the bench |
 | `limitType` | string |  `depth`  | `depth`, `perft`, `nodes`, `movetime` or `eval`. | The type of limit                |
+
+<details>
+  <summary>Example</summary>
+
+  ```
+  > position startpos
+  > bench 16 1 1 current depth
+  Position: 1/1 (rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1)
+  info string NNUE evaluation using pikafish.nnue enabled
+  info depth 1 seldepth 1 multipv 1 score cp 8 nodes 74 nps 74000 hashfull 0 tbhits 0 time 1 pv b2e2
+  bestmove b2e2
+
+  ===========================
+  Total time (ms) : 4
+  Nodes searched  : 75
+  Nodes/second    : 18750
+  ```
+</details>
 
 ## `d`
 
