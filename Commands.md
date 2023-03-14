@@ -154,9 +154,9 @@ As the engine's reaction to `ucinewgame` can take some time the GUI should alway
   readyok
   > position startpos
   > go depth 1
-  > info string NNUE evaluation using pikafish.nnue enabled
-  > info depth 1 seldepth 1 multipv 1 score cp 8 nodes 74 nps 37000 hashfull 0 tbhits 0 time 2 pv b2e2
-  > bestmove b2e2
+  info string NNUE evaluation using pikafish.nnue enabled
+  info depth 1 seldepth 1 multipv 1 score cp 8 nodes 74 nps 37000 hashfull 0 tbhits 0 time 2 pv b2e2
+  bestmove b2e2
   > ucinewgame
   > isready
   readyok
