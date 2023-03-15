@@ -288,14 +288,14 @@ It is required to explicitly set the stack reserve to avoid crashes. See point 5
 
 If you want to use MSVC to get a "optimized" build, you can change these settings in the IDE:
 
-1. Add "NDEBUG;USE_POPCNT;USE_PEXT" to preprocessor definitions.
+1. Add "NDEBUG;USE_POPCNT;USE_PEXT" to preprocessor definitions. Optionally, depending on your processor's support, add one of the following definitions: USE_AVX512 / USE_AVX2 / USE_SSSE3 / USE_SSE2 / USE_MMX. Also, if your processor supports VNNI instructions, add the USE_AVXVNNI definition. For a 64-bit target, if your CPU supports AVX or later extensions set one of the following: /arch:AVX or /arch:AVX2 or /arch:AVX512.
 2. Optimization flags: /O2, /Oi, /Ot, /Oy, /GL
 3. Static link with runtime: /MT.
 4. Disable stack cookies: /GS-.
 5. Set stack reserve to 8388608 in under Linker -> System or use the linker option /STACK:reserve=8388608. 
 6. Disable debugging information in compiler/linker.
-7. Make a PGO instrument build(set under General), it should depend on "pgort140.dll" and it probably won't start.
-8. Copy pgort140.dll from "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.16.27023\bin\Hostx64\x64" to the output folder.
+7. (VS 2017 only): Make a PGO instrument build(set under General), it should depend on "pgort140.dll" and it probably won't start.
+8. (VS 2017 only): Copy pgort140.dll from "C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\VC\Tools\MSVC\14.16.27023\bin\Hostx64\x64" to the output folder.
 9. Run bench with the instrument build(very slow) and quit, it should generate "Pikafish.pgd" and "Pikafish!1.pgc".
 10. Make a PGO optimized build(set under General), should show something like:
 
