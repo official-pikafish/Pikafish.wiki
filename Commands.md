@@ -32,13 +32,11 @@ If no `uciok` is sent within a certain time period, the engine task will be kill
   option name Move Overhead type spin default 10 min 0 max 5000
   option name Slow Mover type spin default 100 min 10 max 1000
   option name nodestime type spin default 0 min 0 max 10000
-  option name Sixty Move Rule type check default true
   option name Mate Threat Depth type spin default 1 min 0 max 10
   option name Repetition Fold type combo default RootThreeFold var TwoFold var RootThreeFold var ThreeFold
   option name Repetition Rule type combo default AsianRule var AsianRule var ChineseRule
   option name UCI_LimitStrength type check default false
   option name UCI_Elo type spin default 1350 min 1350 max 2850
-  option name UCI_WDLCentipawn type check default true
   option name UCI_ShowWDL type check default false
   option name EvalFile type string default pikafish.nnue
   uciok
@@ -93,9 +91,6 @@ List of options:
 
   * `nodestime` `type spin default 0 min 0 max 10000`  
     Tells the engine to use nodes searched instead of wall time to account for elapsed time. Useful for engine testing.
-
-  * `Sixty Move Rule` `type check default true`
-    Enable sixty move rule in gameplay.
 
   * `Mate Threat Depth` `type spin default 1 min 0 max 10`
     When `ChineseRule` is selected as the `Repetition Rule`, how many moves at most one needs to make to get a mate in the mate threat. The higher the value, the lower the speed.
