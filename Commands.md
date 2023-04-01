@@ -28,15 +28,12 @@ If no `uciok` is sent within a certain time period, the engine task will be kill
   option name Clear Hash type button
   option name Ponder type check default false
   option name MultiPV type spin default 1 min 1 max 500
-  option name Skill Level type spin default 20 min 0 max 20
   option name Move Overhead type spin default 10 min 0 max 5000
   option name Slow Mover type spin default 100 min 10 max 1000
   option name nodestime type spin default 0 min 0 max 10000
   option name Mate Threat Depth type spin default 1 min 0 max 10
   option name Repetition Fold type combo default RootThreeFold var TwoFold var RootThreeFold var ThreeFold
   option name Repetition Rule type combo default AsianRule var AsianRule var ChineseRule
-  option name UCI_LimitStrength type check default false
-  option name UCI_Elo type spin default 1350 min 1350 max 2850
   option name UCI_ShowWDL type check default false
   option name EvalFile type string default pikafish.nnue
   uciok
@@ -79,10 +76,6 @@ List of options:
     Output the N best lines (principal variations, PVs) when searching.
     Leave at 1 for the best performance.
 
-  * `Skill Level` `type spin default 20 min 0 max 20`  
-    Lower the `Skill Level` in order to make Pikafish play weaker (see also `UCI_LimitStrength`).
-    Internally, MultiPV is enabled, and with a certain probability depending on the `Skill Level`, a weaker move will be played.
-
   * `Move Overhead` `type spin default 10 min 0 max 5000`  
     Assume a time delay of x ms due to network and GUI overheads. This is useful to avoid losses on time in those cases.
 
@@ -103,13 +96,6 @@ List of options:
 
   * `Repetition Rule` `type combo default AsianRule var AsianRule var ChineseRule`
     Choose to use `AsianRule` or `ChineseRule` to deal with repetitions. Note that `ChineseRule` is not recommended to use unless you are analyzing positions, it will lose massive ELO in actual gameplay.
-
-  * `UCI_LimitStrength` `type check default false`  
-    Enable weaker play aiming for an Elo rating as set by `UCI_Elo`. This option overrides `Skill Level`.
-
-  * `UCI_Elo` `type spin default 1350 min 1350 max 2850`  
-    If enabled by UCI_LimitStrength, aim for an engine strength of the given Elo.
-    This Elo rating has been calibrated at a time control of 60s+0.6s and anchored to CCRL 40/4.
 
   * `UCI_ShowWDL` `type check default false`  
     If enabled, show approximate WDL statistics as part of the engine output.
