@@ -32,7 +32,6 @@ If no `uciok` is sent within a certain time period, the engine task will be kill
   option name Slow Mover type spin default 100 min 10 max 1000
   option name nodestime type spin default 0 min 0 max 10000
   option name Mate Threat Depth type spin default 1 min 0 max 10
-  option name Repetition Fold type combo default RootThreeFold var TwoFold var RootThreeFold var ThreeFold
   option name Repetition Rule type combo default AsianRule var AsianRule var ChineseRule
   option name UCI_ShowWDL type check default false
   option name EvalFile type string default pikafish.nnue
@@ -88,11 +87,6 @@ List of options:
   * `Mate Threat Depth` `type spin default 1 min 0 max 10`
     When `ChineseRule` is selected as the `Repetition Rule`, how many moves at most one needs to make to get a mate in the mate threat. The higher the value, the lower the speed.
     Especially, if this option is set to 0, then allow mate threat in `ChineseRule`.
-
-  * `Repetition Fold` `type combo default RootThreeFold var TwoFold var RootThreeFold var ThreeFold`
-    Choose the fold rule to be used. `ThreeFold` means three fold everywhere. `RootThreeFold` means three fold at Root, two fold in search. `TwoFold` means two fold everywhere.
-    For ELO compare: `TwoFold > RootThreeFold > ThreeFold`.
-    For score accuracy compare: `ThreeFold > RootThreeFold > TwoFold`.
 
   * `Repetition Rule` `type combo default AsianRule var AsianRule var ChineseRule`
     Choose to use `AsianRule` or `ChineseRule` to deal with repetitions. Note that `ChineseRule` is not recommended to use unless you are analyzing positions, it will lose massive ELO in actual gameplay.
