@@ -448,7 +448,7 @@ See [this pull request](https://github.com/official-pikafish/Pikafish/pull/3049)
 
 # For Android
 
-You can easily build Pikafish for your ARM CPU based mobile Android device,
+You can build Pikafish for your ARM CPU based mobile Android device,
 using the Pikafish supplied Makefile.
 
 Supported architectures are:
