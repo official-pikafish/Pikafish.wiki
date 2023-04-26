@@ -82,7 +82,8 @@ List of options:
     Lower values will make Stockfish take less time in games, higher values will make it think longer.
 
   * `nodestime` `type spin default 0 min 0 max 10000`  
-    Tells the engine to use nodes searched instead of wall time to account for elapsed time. Useful for engine testing.
+    Tells the engine to use nodes searched instead of wall time to account for elapsed time. Useful for engine testing. When this option is set, the engine is only limited by the total amount of nodes searched per game; this limit is calculated once per game. The initial time control values in milliseconds (time `time` and increment per move `inc`) are used as input values to calculate the total number of nodes per game (`totalnodes`). The increment per move `inc` is used as if it was just one move per game. The formula is `totalnodes = (time + inc * 1) * nodestime`. Suppose you specified `nodestime = 600`, and the time control per game is 300 seconds plus 3 seconds increment per move ("300+3s"), or 300000 milliseconds plus 3000 milliseconds increment per move. In that case, the maximum total number of nodes searched per game by the engine is `totalnodes = (300000 + 3000 * 1) * 1000 = 181800000` (one hundred eighty-one million, eight hundred thousand) nodes, regardless of how much wall time it will actually take.
+
 
   * `Mate Threat Depth` `type spin default 1 min 0 max 10`
     When `ChineseRule` is selected as the `Repetition Rule`, how many moves at most one needs to make to get a mate in the mate threat. The higher the value, the lower the speed.
