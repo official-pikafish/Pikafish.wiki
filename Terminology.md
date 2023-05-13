@@ -11,7 +11,7 @@ Note that a modern CPU will have multiple cores, that typically can run two thre
 Also known as "memory".
 The amount of Hash is the amount of RAM that the engine will use to store positions in the game tree.
 This information can be reused during the analysis, for example after a transposition, 
-which means usually the higher the Hash the better. See also Transposition Table.
+which means usually [the higher the Hash the better](Useful-data#elo-cost-of-small-hash). See also [Transposition Table](#transposition-table).
 
 ## Depth
 
@@ -30,7 +30,7 @@ The top N moves and their [principal variations](#principal-variation) can be co
 ## Transposition Table
 
 Also known as "TT".
-A database / hash table that stores results of previously performed searches. See also Hash.
+A database / hash table that stores results of previously performed searches. See also [Hash](#hash).
 
 ## Lazy Symmetric Multiprocessing
 
