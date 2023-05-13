@@ -36,7 +36,7 @@ A database / hash table that stores results of previously performed searches. Se
 
 Also known as "Lazy SMP".
 The idea of executing the search function on N many threads and share the Transposition table. This allows for faster filling of the transposition table, resulting in a faster and wider search.
-This approach to parallelism is [known to scale well](https://github.com/official-pikafish/Pikafish/wiki/Useful-data#threading-efficiency-and-elo-gain), especially with longer searches.
+This approach to parallelism is [known to scale well](Useful-data#threading-efficiency-and-elo-gain), especially with longer searches.
 
 ## Iterative deepening
 
