@@ -158,7 +158,7 @@ readyok
 
 Start calculating on the current position set up with the `position` command.  
 There are a number of parameters that can follow this command and all will be sent in the same string.  
-If one parameter is not sent its value will be interpreted as it would not influence the search.
+If no parameter is sent, then `go depth 245` will be executed.
 
 <details>
   <summary>Example: go infinite</summary>
