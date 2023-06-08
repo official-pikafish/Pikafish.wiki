@@ -1,4 +1,4 @@
-_Full UCI protocol description at https://backscattering.de/chess/uci
+**Full UCI protocol description at https://backscattering.de/chess/uci**
 
 # Standard commands
 
