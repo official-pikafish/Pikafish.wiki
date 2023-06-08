@@ -454,8 +454,6 @@ Usage: `bench [ttSize] [threads] [limit] [fenFile] [limitType]`
 
 The standardized nodecount signature of a version is obtained using all default parameters.
 
-String parameters are case-sensitive. In case of invalid values of string parameters, the error is not given, and the behavior is undefined (the program does not fall back to a default value).
-
 _Note: All parameters are optional._
 
 | Parameter   |  Type  |  Default  | Values                                           | Meaning                          |
@@ -483,6 +481,11 @@ _Note: All parameters are optional._
   Nodes/second    : 18750
   ```
 </details>
+
+Notes:
+
+* **String parameters are case-sensitive**. In case of invalid values of string parameters, the error is not given, and the behavior is undefined (the program does not fall back to a default value).
+* The `[file path]` may contain **one or more positions**, each on a separate line.
 
 ## `d`
 
