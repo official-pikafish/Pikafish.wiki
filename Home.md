@@ -24,6 +24,7 @@ If you're looking for any kind of assistance with Pikafish.
   * [Download Pikafish](Download-and-usage#download-pikafish)
   * [Download GUI](Download-and-usage#download-a-xiangqi-gui)
   * [Install in GUI](Download-and-usage#install-in-a-xiangqi-gui)
+  * [Use Pikafish with XBoard](Download-and-usage#use-pikafish-with-xboard)
 
 * [Developers](Developers)
   * [Using Pikafish in your project](Developers#using-pikafish-in-your-own-project)
