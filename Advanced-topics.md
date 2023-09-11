@@ -4,7 +4,7 @@ This approaches assign a value to a position that is used in alpha-beta (PVS) se
 
 The NNUE evaluation was first introduced in shogi, and ported to Stockfish afterward. It can be evaluated efficiently on CPUs, and exploits the fact that only parts of the neural network need to be updated after a typical chess move. [The nodchip repository](https://github.com/nodchip/Stockfish) provided the first version of the needed tools to train and develop the NNUE networks. Today, more advanced training tools are available in [the nnue-pytorch repository](https://github.com/official-pikafish/pikafish-nnue-pytorch), while data generation tools are available in [a dedicated branch](https://github.com/official-pikafish/Pikafish/tree/tools).
 
-On CPUs supporting modern vector instructions (avx2 and similar), the NNUE evaluation results in much stronger playing strength, even if the nodes per second computed by the engine is somewhat lower (roughly 80% of nps is typical).
+On CPUs supporting modern vector instructions (avx2 and similar), the NNUE evaluation results in much stronger playing strength, even if the nodes per second computed by the engine is somewhat lower (roughly 50% of nps is typical).
 
 Notes:
 
@@ -14,24 +14,24 @@ Notes:
 
 ---
 
-# Large Pages
+## Large Pages
 
 Pikafish supports large pages on Linux and Windows. Large pages make the hash access more efficient, improving the engine speed, especially on large hash sizes.  
 The support is automatic, Pikafish attempts to use large pages when available and will fall back to regular memory allocation when this is not the case.  
 Typical increases are 5-10% in terms of nodes per second, but speed increases up to 30% have been measured.
 
-## Linux
+### Linux
 
 Large page support on Linux is obtained by the Linux kernel transparent huge pages functionality. Typically, transparent huge pages are already enabled, and no configuration is needed.
 
-## Windows
+### Windows
 
 The use of large pages requires "Lock Pages in Memory" privilege. See [Enable the Lock Pages in Memory Option (Windows)](https://docs.microsoft.com/en-us/sql/database-engine/configure-windows/enable-the-lock-pages-in-memory-option-windows) on how to enable this privilege, then run [RAMMap](https://docs.microsoft.com/en-us/sysinternals/downloads/rammap) to double-check that large pages are used.  
 We suggest that you reboot your computer after you have enabled large pages, because long Windows sessions suffer from memory fragmentation, which may prevent Pikafish from getting large pages: a fresh session is better in this regard.
 
 ---
 
-# Measure the speed of Pikafish
+## Measure the speed of Pikafish
 
 The "speed of Pikafish" is the number of nodes (positions) Pikafish can search per second. 
 Nodes per second (nps) is a useful benchmark number as the same version of Pikafish playing will play stronger with larger nps.
