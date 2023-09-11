@@ -1,12 +1,14 @@
-**Full UCI protocol description at https://backscattering.de/chess/uci**
+The [Universal Chess Interface](https://backscattering.de/chess/uci/) (UCI) is a standard text-based protocol used to communicate with a xiangqi engine and is the recommended way to do so for typical graphical user interfaces (GUI) or chess tools. Pikafish implements the majority of its options.
 
-# Standard commands
+Developers can see the default values for the UCI options available in Pikafish by typing `./pikafish uci` in a terminal, but most users should typically use a xiangqi GUI to interact with Pikafish.
 
-## `quit`
+## Standard commands
+
+### `quit`
 
 Quit the program as soon as possible.
 
-## `uci`
+### `uci`
 
 Tell the engine to use the UCI (universal chess interface).  
 This will be sent once, by a GUI, as a first command after the program boots to tell the engine to switch to UCI mode.  
@@ -39,7 +41,7 @@ If no `uciok` is sent within a certain time period, the engine task will be kill
   ```
 </details>
 
-## `setoption`
+### `setoption`
 
 Usage: `setoption name <id> [value <x>]`  
 
@@ -69,7 +71,7 @@ List of options:
     Clear the hash table.
 
   * `Ponder` `type check default false`  
-    Let Stockfish ponder its next move while the opponent is thinking.
+    Let Pikafish ponder its next move while the opponent is thinking.
 
   * `MultiPV` `type spin default 1 min 1 max 500`  
     Output the N best lines (principal variations, PVs) when searching.
@@ -99,7 +101,7 @@ List of options:
   * `EvalFile` `type string default pikafish.nnue`  
     The name of the file of the NNUE evaluation parameters. Depending on the GUI the filename might have to include the full path to the folder/directory that contains the file. Other locations, such as the directory that contains the binary and the working directory, are also searched.
 
-## `position`
+### `position`
 
 Usage: `position [fen <fenstring> | startpos ]  moves <move1> .... <movei>`
 
@@ -114,7 +116,7 @@ Examples:
 > position fen rnbakabnr/9/1c5c1/p1p1p1p1p/9/9/P1P1P1P1P/1C5C1/9/RNBAKABNR w - - 0 1 moves h2e2 h9g7 h0g2 g6g5
 ```
 
-## `ucinewgame`
+### `ucinewgame`
 
 This is sent to the engine when the next search (started with `position` and `go`) will be from a different game. This can be a new game the engine should play or a new game it should analyze but also the next position from a test suite with positions only.  
 If the GUI hasn't sent a `ucinewgame` before the first `position` command, the engine won't expect any further `ucinewgame` commands as the GUI is probably not supporting the `ucinewgame` command.  
@@ -140,7 +142,7 @@ As the engine's reaction to `ucinewgame` can take some time the GUI should alway
   ```
 </details>
 
-## `isready`
+### `isready`
 
 This is used to synchronize the engine with the GUI.  
 When the GUI has sent a command or multiple commands that can take some time to complete, this command can be used to wait for the engine to be ready again or to ping the engine to find out if it is still alive.  
@@ -154,7 +156,7 @@ Example:
 readyok
 ```
 
-## `go`
+### `go`
 
 Start calculating on the current position set up with the `position` command.  
 There are a number of parameters that can follow this command and all will be sent in the same string.  
@@ -320,7 +322,7 @@ Parameters:
   * `perft <x>`  
     A debugging function to walk the move generation tree of strictly legal moves to count all the leaf nodes of a certain depth.
 
-## `stop`
+### `stop`
 
 Stop calculating as soon as possible
 
@@ -349,7 +351,7 @@ Stop calculating as soon as possible
   ```
 </details>
 
-## `ponderhit`
+### `ponderhit`
 
 The user has played the expected move.  
 This will be sent if the engine was told to ponder on the same move the user has played.  
@@ -436,9 +438,9 @@ The engine will continue searching but switch from pondering to normal search.
 
 ---
 
-# Non-standard commands
+## Non-standard commands
 
-## `bench`
+### `bench`
 
 This runs a standard search benchmark on a pre-selected assortment of positions. It prints the total combined nodes searched, as well as time taken. This command serves two primary purposes:
 
@@ -487,7 +489,7 @@ Notes:
 * **String parameters are case-sensitive**. In case of invalid values of string parameters, the error is not given, and the behavior is undefined (the program does not fall back to a default value).
 * The `[file path]` may contain **one or more positions**, each on a separate line.
 
-## `d`
+### `d`
 
 Display the current position, with ASCII art and FEN.
 
@@ -526,7 +528,7 @@ Display the current position, with ASCII art and FEN.
   ```
 </details>
 
-## `eval`
+### `eval`
 
 Display the static evaluation of the current position.
 
@@ -591,16 +593,16 @@ Display the static evaluation of the current position.
   ```
 </details>
 
-## `compiler`
+### `compiler`
 
 Give information about the compiler and environment used for building a binary.
 
-## `export_net [filename]`
+### `export_net [filename]`
 
 Exports the currently loaded network to a file.
 If the currently loaded network is the embedded network and the filename is not specified then the network is saved to the file matching the name of the embedded network, as defined in `evaluate.h`.
 If the currently loaded network is not the embedded network (some net set through the UCI `setoption`) then the filename parameter is required and the network is saved into that file.
 
-## `flip`
+### `flip`
 
 Flips the side to move.
