@@ -9,9 +9,9 @@ Pikafish **does not include a graphical user interface** (GUI) that is required 
   * [Download Pikafish](Download-and-usage#download-pikafish)
   * [Download GUI](Download-and-usage#download-a-xiangqi-gui)
   * [Install in GUI](Download-and-usage#install-in-a-xiangqi-gui)
+  * [Use Pikafish with XBoard](Download-and-usage#use-pikafish-with-xboard)
   * [Commands and options](UCI-&-Commands)
   * [Frequently asked questions (FAQ)](Pikafish-FAQ)
-  * [Use Pikafish with XBoard](Download-and-usage#use-pikafish-with-xboard)
 
 * [For Developers](Developers)
   * [Compiling from sources](Compiling-from-source)
