@@ -88,11 +88,11 @@ List of options:
 
 
   * `Mate Threat Depth` `type spin default 1 min 0 max 10`
-    When `ChineseRule` is selected as the `Repetition Rule`, how many moves at most one needs to make to get a mate in the mate threat. The higher the value, the lower the speed.
-    Especially, if this option is set to 0, then allow mate threat in `ChineseRule`.
+    When `Chinese` is selected as the `Repetition Rule`, how many moves at most one needs to make to get a mate in the mate threat. The higher the value, the lower the speed.
+    Especially, if this option is set to 0, then allow mate threat in `Chinese`.
 
-  * `Repetition Rule` `type combo default AsianRule var AsianRule var ChineseRule`
-    Choose to use `AsianRule` or `ChineseRule` to deal with repetitions. Note that `ChineseRule` is not recommended to use unless you are analyzing positions, it will lose massive ELO in actual gameplay.
+  * `Repetition Rule` `type combo default Computer var Computer var Chinese`
+    Choose to use `Computer Rule` or `Chinese Rule` to deal with repetitions. Note that `Chinese` is not recommended to use unless you are analyzing positions, it will lose massive ELO in actual gameplay.
 
   * `UCI_ShowWDL` `type check default false`  
     If enabled, show approximate WDL statistics as part of the engine output.
