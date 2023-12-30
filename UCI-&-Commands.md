@@ -31,10 +31,7 @@ If no `uciok` is sent within a certain time period, the engine task will be kill
   option name Ponder type check default false
   option name MultiPV type spin default 1 min 1 max 500
   option name Move Overhead type spin default 10 min 0 max 5000
-  option name Slow Mover type spin default 100 min 10 max 1000
   option name nodestime type spin default 0 min 0 max 10000
-  option name Mate Threat Depth type spin default 1 min 0 max 10
-  option name Repetition Rule type combo default AsianRule var AsianRule var ChineseRule
   option name UCI_ShowWDL type check default false
   option name EvalFile type string default pikafish.nnue
   uciok
@@ -80,19 +77,8 @@ List of options:
   * `Move Overhead` `type spin default 10 min 0 max 5000`  
     Assume a time delay of x ms due to network and GUI overheads. This is useful to avoid losses on time in those cases.
 
-  * `Slow Mover` `type spin default 100 min 10 max 1000`  
-    Lower values will make Stockfish take less time in games, higher values will make it think longer.
-
   * `nodestime` `type spin default 0 min 0 max 10000`  
     Tells the engine to use nodes searched instead of wall time to account for elapsed time. Useful for engine testing. When this option is set, the engine is only limited by the total amount of nodes searched per game; this limit is calculated once per game. The initial time control values in milliseconds (time `time` and increment per move `inc`) are used as input values to calculate the total number of nodes per game (`totalnodes`). The increment per move `inc` is used as if it was just one move per game. The formula is `totalnodes = (time + inc * 1) * nodestime`. Suppose you specified `nodestime = 600`, and the time control per game is 300 seconds plus 3 seconds increment per move ("300+3s"), or 300000 milliseconds plus 3000 milliseconds increment per move. In that case, the maximum total number of nodes searched per game by the engine is `totalnodes = (300000 + 3000 * 1) * 1000 = 181800000` (one hundred eighty-one million, eight hundred thousand) nodes, regardless of how much wall time it will actually take.
-
-
-  * `Mate Threat Depth` `type spin default 1 min 0 max 10`
-    When `Chinese` is selected as the `Repetition Rule`, how many moves at most one needs to make to get a mate in the mate threat. The higher the value, the lower the speed.
-    Especially, if this option is set to 0, then allow mate threat in `Chinese`.
-
-  * `Repetition Rule` `type combo default Computer var Computer var Chinese`
-    Choose to use `Computer Rule` or `Chinese Rule` to deal with repetitions. Note that `Chinese` is not recommended to use unless you are analyzing positions, it will lose massive ELO in actual gameplay.
 
   * `UCI_ShowWDL` `type check default false`  
     If enabled, show approximate WDL statistics as part of the engine output.
