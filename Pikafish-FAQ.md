@@ -45,7 +45,7 @@ The following settings are important as well:
 
 **Set it to the maximum - (1 or 2 threads).**
 
-Set the number of threads to the maximum available, possibly leaving 1 or 2 threads free for other tasks. SMT or Hyper-threading is beneficial, so normally the number of threads available is twice the number of cores available. Consumer hardware typically has at least 4-8 threads, Stockfish supports hundreds of threads.
+Set the number of threads to the maximum available, possibly leaving 1 or 2 threads free for other tasks. SMT or Hyper-threading is beneficial, so normally the number of threads available is twice the number of cores available. Consumer hardware typically has at least 4-8 threads. Pikafish supports hundreds of threads.
 
 [More detailed results](Useful-data#threading-efficiency-and-elo-gain) on the efficiency of threading are available.
 
