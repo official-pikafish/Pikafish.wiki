@@ -32,9 +32,7 @@ If you're looking for any kind of assistance with Pikafish.
   * Frontend: [official-pikafish/PikaFishtestFrontend](https://github.com/official-pikafish/PikaFishtestFrontend)
   * Backend: [official-pikafish/PikaFishtest](https://github.com/official-pikafish/PikaFishtest)
   * Worker: [xyztnecniV/visualgpt](https://github.com/xyztnecniV/visualgpt)
-* Website: [daylen/stockfish-web](https://github.com/daylen/stockfish-web)
-* Mac app: [daylen/stockfish-mac](https://github.com/daylen/stockfish-mac)
-* Matetrack: [vondele/matetrack](https://github.com/vondele/matetrack)
 * WDL model: [official-stockfish/WDL_model](https://github.com/official-stockfish/WDL_model)
+* Matetrack: [vondele/matetrack](https://github.com/vondele/matetrack)
 
 see also [Our overview of Governance and Responsibilities](Governance-and-responsibilities)
