@@ -21,20 +21,21 @@ If no `uciok` is sent within a certain time period, the engine task will be kill
 
   ```
   > uci
-  id name Pikafish 2023-03-05
-  id author the Pikafish developers (see AUTHORS file)
-  
-  option name Debug Log File type string default
-  option name Threads type spin default 1 min 1 max 1024
-  option name Hash type spin default 16 min 1 max 33554432
-  option name Clear Hash type button
-  option name Ponder type check default false
-  option name MultiPV type spin default 1 min 1 max 500
-  option name Move Overhead type spin default 10 min 0 max 5000
-  option name nodestime type spin default 0 min 0 max 10000
-  option name UCI_ShowWDL type check default false
-  option name EvalFile type string default pikafish.nnue
-  uciok
+    id name Pikafish dev-20240822-nogit
+    id author the Pikafish developers (see AUTHORS file)
+
+    option name Debug Log File type string default
+    option name NumaPolicy type string default auto
+    option name Threads type spin default 1 min 1 max 1024
+    option name Hash type spin default 16 min 1 max 33554432
+    option name Clear Hash type button
+    option name Ponder type check default false
+    option name MultiPV type spin default 1 min 1 max 128
+    option name Move Overhead type spin default 10 min 0 max 5000
+    option name nodestime type spin default 0 min 0 max 10000
+    option name UCI_ShowWDL type check default false
+    option name EvalFile type string default pikafish.nnue
+    uciok
   ```
 </details>
 
@@ -57,6 +58,16 @@ List of options:
 
   * `Debug Log File` `type string default`  
     Write all communication to and from the engine into a text file.
+
+  * `NumaPolicy` `type string default auto`
+    Bind threads to ensure execution on a specific NUMA node. 
+    Improves performance on systems with multiple CPUs or CPUs with multiple NUMA domains. 
+    The following values can be used:
+       * `system` - gathers NUMA node information from the system (including affinities preset by the user or the GUI), for each thread binds it to a single NUMA node
+       * `none` - assumes there is 1 NUMA node, never binds threads
+       * `auto` - this is the default value, automatically selects `system` or `none` depending on the number of set threads and available NUMA nodes. Will only select `system` when the number of threads reaches a system-dependent threshold.
+       * `hardware` - gathers NUMA node information for the underlying hardware (disregards and overrides affinities preset by the user or the GUI), for each thread binds it to a single NUMA node
+       * `[[custom]]` - specify precisely the available CPUs per numa domain. ':' separates numa nodes; ',' separates cpu indices; supports "first-last" range syntax for cpu indices, for example `0-15,32-47:16-31,48-63`
 
   * `Threads` `type spin default 1 min 1 max 1024`  
     The number of CPU threads used for searching a position. For best performance, set this equal to the number of CPU cores available.
@@ -92,8 +103,8 @@ List of options:
 Usage: `position [fen <fenstring> | startpos ]  moves <move1> .... <movei>`
 
 Set up the position described in `fenstring`.  
-If the game was played from the start position the string `startpos` must be sent.  
-_Note: If this position is from a different game than the last position sent to the engine, the GUI should have sent a `ucinewgame` in between._
+> [!NOTE]
+> If this position is from a different game than the last position sent to the engine, the GUI should have sent a `ucinewgame` in between.
 
 Examples:
 ```
@@ -108,6 +119,8 @@ This is sent to the engine when the next search (started with `position` and `go
 If the GUI hasn't sent a `ucinewgame` before the first `position` command, the engine won't expect any further `ucinewgame` commands as the GUI is probably not supporting the `ucinewgame` command.  
 So the engine will not rely on this command even though all new GUIs should support it.  
 As the engine's reaction to `ucinewgame` can take some time the GUI should always send `isready` after `ucinewgame` to wait for the engine to finish its operation. The engine will respond with `readyok`.
+
+_This clears the hash and any information which was collected during the previous search._
 
 <details>
   <summary>Example</summary>
@@ -470,10 +483,9 @@ _Note: All parameters are optional._
   ```
 </details>
 
-Notes:
-
-* **String parameters are case-sensitive**. In case of invalid values of string parameters, the error is not given, and the behavior is undefined (the program does not fall back to a default value).
-* The `[file path]` may contain **one or more positions**, each on a separate line.
+> [!NOTE]
+> * **String parameters are case-sensitive**. In case of invalid values of string parameters, the error is not given, and the behavior is undefined (the program does not fall back to a default value).
+> * The `[file path]` may contain **one or more positions**, each on a separate line.
 
 ### `d`
 
