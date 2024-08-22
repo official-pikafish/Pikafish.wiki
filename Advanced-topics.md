@@ -45,7 +45,8 @@ Notes:
 To measure the speed of several builds of Pikafish, use one of these applications:
 * All OS:
   * [pyshbench](https://github.com/hazzl/pyshbench): Latest release [pyshbench](https://github.com/hazzl/pyshbench/archive/master.zip)
-  * bash script `bench_parallel.sh` (run `bash bench_parallel.sh` for the help):
+  * bash script `bench_parallel.sh` (run `bash bench_parallel.sh` for the help)  
+    it might be that you have to install gawk as well on your system to not get syntax errors.
 
     <details><summary>Click to view</summary>
     
@@ -122,6 +123,33 @@ To measure the speed of several builds of Pikafish, use one of these application
     
     # remove temporary files
     rm -f pf_base0.txt pf_test0.txt pf_temp0.txt pf_base1.txt pf_test1.txt
+    ```
+    </details>
+
+    <details><summary>Bench two git branches with bench_parallel</summary>
+
+    ```bash
+    #!/bin/bash
+    if [ "$#" -ne 5 ]; then
+    echo "Usage: $0 branch1 branch2 depth runs compile_flags"
+    exit 1
+    fi
+    BRANCH1=$1
+    BRANCH2=$2
+    DEPTH=$3
+    RUNS=$4
+    COMPILE_FLAGS=$5
+    set -e
+    echo "Switching to $BRANCH1 and building..."
+    git switch $BRANCH1
+    make clean
+    make -j profile-build EXE=pikafish-$BRANCH1 $COMPILE_FLAGS
+    echo "Switching to $BRANCH2 and building..."
+    git switch $BRANCH2
+    make clean
+    make -j profile-build EXE=pikafish-$BRANCH2 $COMPILE_FLAGS
+    echo "Running bench_parallel.sh with pikafish-$BRANCH1 and pikafish-$BRANCH2..."
+    ./bench_parallel.sh ./pikafish-$BRANCH1 ./pikafish-$BRANCH2 $DEPTH $RUNS
     ```
     </details>
 
