@@ -123,6 +123,8 @@ First of all, you should **read our [Terms of Use](#terms-of-use)** and follow t
 
 Pikafish is a UCI chess engine, but what does that mean? It means that Pikafish follows the UCI protocol, which you find explained [here](https://backscattering.de/chess/uci/) in great detail. This is the usual way of communicating with Pikafish, so you do not need to write any C++!
 
+Your next step is probably gonna be researching how you can open an executable in your programming language. You will need to write to `stdin` and listen to `stdout`, that is where Pikafish's output will end up.
+
 ---
 
 ### Examples
@@ -135,9 +137,11 @@ Pikafish is a UCI chess engine, but what does that mean? It means that Pikafish 
 ### Limitations
 
 > I want Pikafish to comment on the move it made, what do I need to do?
+
 That is not possible. You will have to write your own logic to create such a feature.
 
 > I want to get an evaluation of the current position.
+
 While Pikafish has an [`eval`](Commands#eval) command, it only statically evaluates positions without performing any search. A more precise evaluation is available after you use the [`go`](Commands#go) command together with a specified limit.
 
 ### Other resources
