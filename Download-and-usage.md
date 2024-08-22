@@ -7,7 +7,7 @@
 ### Get started
 
 1. First [download](#official-downloads) Pikafish. Pikafish itself is *completely free* with all its options.
-2. Next, [download a GUI](#download-a-chess-gui) (Graphical User Interface) as it is needed to conveniently use Pikafish. There are multiple free and commercial GUIs available. Different GUI's have more or less advanced features, for example, an opening explorer or automatic game analysis.
+2. Next, [download a GUI](#download-a-xiangqi-gui) (Graphical User Interface) as it is needed to conveniently use Pikafish. There are multiple free and commercial GUIs available. Different GUI's have more or less advanced features, for example, an opening explorer or automatic game analysis.
 3. Now Pikafish must be made available to the GUI. [Install in a Xiangqi GUI](#install-in-a-xiangqi-gui) explains how this can be done for some of them. If a different GUI is used, please read the GUI's manual.
 4. Ultimately, change the default [settings](#change-settings) of Pikafish to get the [best possible analysis](Pikafish-FAQ#optimal-settings).
 
