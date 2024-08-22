@@ -1,6 +1,6 @@
 ## General
 
-`make target ARCH=arch [COMP=compiler] [COMPCXX=cxx]`
+`make target [ARCH=arch] [COMP=compiler] [COMPCXX=cxx]`
 
 ### Targets
 
@@ -16,6 +16,7 @@ clean                   > Clean up
 ### Archs
 
 ```
+native                  > select the best architecture for the host processor (default)
 x86-64-vnni512          > x86 64-bit with vnni 512bit support
 x86-64-vnni256          > x86 64-bit with vnni 512bit support, limit operands to 256bit wide
 x86-64-avx512           > x86 64-bit with avx512 support
@@ -46,8 +47,8 @@ riscv64                 > RISC-V 64-bit
 ### Compilers
 
 ```
-gcc                     > Gnu compiler (default)
-mingw                   > Gnu compiler with MinGW under Windows
+gcc                     > GNU compiler (default)
+mingw                   > GNU compiler with MinGW under Windows
 clang                   > LLVM Clang compiler
 icc                     > Intel compiler
 ndk                     > Google NDK to cross-compile for Android
@@ -59,7 +60,7 @@ If you don't know what to do, you likely want to run:
 
 Fast compile for most common modern CPUs
 ```bash
-make -j build ARCH=x86-64-avx2
+make -j build
 ```
 Slow compile for 64-bit systems
 ```bash
@@ -74,6 +75,10 @@ make -j build ARCH=x86-32
 
 For experienced users looking for performance:
 
+```bash
+# Providing no ARCH so it will try to find the best ARCH for you
+make -j profile-build
+```
 ```bash
 make -j profile-build ARCH=x86-64-bmi2
 ```
@@ -325,7 +330,7 @@ cd
 
 ### Microsoft Visual Studio
 
-_Note: Building Pikafish with Visual Studio is **not officialy supported**._
+_Note: Building Pikafish with Visual Studio is **not officially supported**._
 
 It is required to explicitly set the stack reserve to avoid crashes. See point 5. below.
 
